@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container"><div class="card">
+    <h2>Users</h2>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+    <table class="table">
+        <tr><th>Name</th><th>Email</th><th>Status</th><th></th></tr>
+        <tr th:each="u : ${users}">
+            <td><a th:href="@{/admin/users/{id}(id=${u.id})}" th:text="${u.fullName}">Name</a></td>
+            <td th:text="${u.email}">email</td>
+            <td><span th:class="${u.enabled} ? 'badge badge-active' : 'badge badge-disabled'"
+                      th:text="${u.enabled} ? 'Active' : 'Disabled'">Active</span></td>
+            <td><form th:action="@{/admin/users/{id}/toggle(id=${u.id})}" method="post">
+                <button class="btn btn-small" type="submit" th:text="${u.enabled} ? 'Disable' : 'Enable'">Disable</button>
+            </form></td>
+        </tr>
+    </table>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Queries')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container"><div class="card">
+    <div class="row"><h2>My queries</h2><a class="btn" th:href="@{/queries/new}">New query</a></div>
+
+    <form class="filter-bar" th:action="@{/queries}" method="get">
+        <input type="text" name="q" th:value="${search}" placeholder="Search by subject">
+        <select name="status">
+            <option value="">All statuses</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"
+                    th:selected="${s == selectedStatus}">Open</option>
+        </select>
+        <button class="btn" type="submit">Filter</button>
+        <a class="btn btn-secondary" th:href="@{/queries}">Reset</a>
+    </form>
+
+    <p class="muted" th:if="${queries.isEmpty()}">Nothing here yet.</p>
+    <table class="table" th:unless="${queries.isEmpty()}">
+        <tr><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th><th>Created</th></tr>
+        <tr th:each="q : ${queries}">
+            <td><a th:href="@{/queries/{id}(id=${q.id})}" th:text="${q.subject}">Subject</a></td>
+            <td th:text="${q.category.label}">General</td>
+            <td><span th:class="'badge badge-' + ${q.priority}" th:text="${q.priority.label}">Medium</span></td>
+            <td><span th:class="'badge badge-' + ${q.status}" th:text="${q.status.label}">Open</span></td>
+            <td th:text="${q.createdAtDisplay}">date</td>
+        </tr>
+    </table>
+
+    <div class="pager" th:if="${page.totalPages > 1}">
+        <a th:if="${page.hasPrevious()}"
+           th:href="@{/queries(q=${search},status=${selectedStatus},page=${page.number - 1})}">&larr; Previous</a>
+        <span>Page <span th:text="${page.number + 1}">1</span> of <span th:text="${page.totalPages}">1</span></span>
+        <a th:if="${page.hasNext()}"
+           th:href="@{/queries(q=${search},status=${selectedStatus},page=${page.number + 1})}">Next &rarr;</a>
+    </div>
+</div></div>
+</body>
+</html>

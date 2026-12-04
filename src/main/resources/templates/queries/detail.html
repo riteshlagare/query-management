@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Query')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="card">
+        <div class="row"><h2 th:text="${query.subject}">Subject</h2>
+            <span th:class="'badge badge-' + ${query.status}" th:text="${query.status.label}">Open</span></div>
+        <p class="muted">Raised <span th:text="${query.createdAtDisplay}">date</span> &middot;
+            <span th:text="${query.category.label}">General</span> &middot;
+            <span th:class="'badge badge-' + ${query.priority}" th:text="${query.priority.label} + ' priority'">Medium</span></p>
+        <p class="pre" th:text="${query.description}">Description</p>
+    </div>
+    <div class="card">
+        <h3>Response</h3>
+        <p class="muted" th:if="${query.adminResponse == null}">No response yet.</p>
+        <p class="pre" th:if="${query.adminResponse != null}" th:text="${query.adminResponse}">Response</p>
+    </div>
+    <a th:href="@{/queries}">&larr; Back to my queries</a>
+</div>
+</body>
+</html>

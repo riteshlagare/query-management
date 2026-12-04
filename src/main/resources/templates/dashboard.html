@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2>Welcome, <span th:text="${user.firstName}">User</span></h2>
+    <div class="stats-container">
+        <div class="stat-box"><div class="num" th:text="${stats.total}">0</div><div class="label">Total</div></div>
+        <div class="stat-box"><div class="num" th:text="${stats.open}">0</div><div class="label">Open</div></div>
+        <div class="stat-box"><div class="num" th:text="${stats.inProgress}">0</div><div class="label">In progress</div></div>
+        <div class="stat-box"><div class="num" th:text="${stats.resolved}">0</div><div class="label">Resolved</div></div>
+    </div>
+    <div class="card">
+        <div class="row"><h3>Recent queries</h3><a class="btn btn-small" th:href="@{/queries/new}">New query</a></div>
+        <p class="muted" th:if="${recentQueries.isEmpty()}">You have not raised any queries yet.</p>
+        <table class="table" th:unless="${recentQueries.isEmpty()}">
+            <tr><th>Subject</th><th>Status</th><th>Created</th></tr>
+            <tr th:each="q : ${recentQueries}">
+                <td><a th:href="@{/queries/{id}(id=${q.id})}" th:text="${q.subject}">Subject</a></td>
+                <td><span th:class="'badge badge-' + ${q.status}" th:text="${q.status.label}">Open</span></td>
+                <td th:text="${q.createdAtDisplay}">date</td>
+            </tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>

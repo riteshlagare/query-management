@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container"><div class="card">
+    <h2 th:text="${user.fullName}">Name</h2>
+    <p><strong>Email:</strong> <span th:text="${user.email}">email</span></p>
+    <p><strong>Status:</strong> <span th:text="${user.enabled} ? 'Active' : 'Disabled'">Active</span></p>
+    <p><strong>Roles:</strong>
+        <span th:each="r : ${user.roles}" class="badge badge-CLOSED" th:text="${r.name}">ROLE_USER</span></p>
+    <a th:href="@{/admin/users}">&larr; Back to users</a>
+</div></div>
+</body>
+</html>

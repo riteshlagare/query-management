@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <div class="card">
+        <h2>My profile</h2>
+        <p><strong>Name:</strong> <span th:text="${user.fullName}">Name</span></p>
+        <p><strong>Email:</strong> <span th:text="${user.email}">email</span></p>
+        <p><strong>Role:</strong> <span th:text="${user.admin} ? 'Administrator' : 'User'">User</span></p>
+    </div>
+</div>
+</body>
+</html>

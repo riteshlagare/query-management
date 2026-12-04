@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <h2>Admin dashboard</h2>
+    <div class="stats-container">
+        <a class="stat-box" th:href="@{/admin/users}"><div class="num" th:text="${totalUsers}">0</div><div class="label">Users</div></a>
+        <a class="stat-box" th:href="@{/admin/queries(status=OPEN)}"><div class="num" th:text="${stats.open}">0</div><div class="label">Open</div></a>
+        <a class="stat-box" th:href="@{/admin/queries(status=IN_PROGRESS)}"><div class="num" th:text="${stats.inProgress}">0</div><div class="label">In progress</div></a>
+        <a class="stat-box" th:href="@{/admin/queries(status=RESOLVED)}"><div class="num" th:text="${stats.resolved}">0</div><div class="label">Resolved</div></a>
+    </div>
+    <div class="card">
+        <div class="row"><h3>Waiting for a response</h3>
+            <a class="btn btn-small" th:href="@{/admin/queries}">All queries</a></div>
+        <p class="muted" th:if="${openQueries.isEmpty()}">All caught up. There are no open queries.</p>
+        <table class="table" th:unless="${openQueries.isEmpty()}">
+            <tr><th>Subject</th><th>From</th><th>Priority</th><th>Created</th><th></th></tr>
+            <tr th:each="q : ${openQueries}">
+                <td th:text="${q.subject}">Subject</td>
+                <td th:text="${q.user.fullName}">User</td>
+                <td><span th:class="'badge badge-' + ${q.priority}" th:text="${q.priority.label}">Medium</span></td>
+                <td th:text="${q.createdAtDisplay}">date</td>
+                <td><a class="btn btn-small" th:href="@{/admin/queries/{id}(id=${q.id})}">Respond</a></td>
+            </tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Review Query')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="container">
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="card">
+        <div class="row"><h2 th:text="${query.subject}">Subject</h2>
+            <span th:class="'badge badge-' + ${query.status}" th:text="${query.status.label}">Open</span></div>
+        <p class="muted">From <span th:text="${query.user.fullName}">User</span>
+            (<span th:text="${query.user.email}">email</span>) &middot; <span th:text="${query.createdAtDisplay}">date</span> &middot;
+            <span th:text="${query.category.label}">General</span> &middot;
+            <span th:class="'badge badge-' + ${query.priority}" th:text="${query.priority.label} + ' priority'">Medium</span></p>
+        <p class="pre" th:text="${query.description}">Description</p>
+    </div>
+    <div class="card">
+        <h3>Respond</h3>
+        <form th:action="@{/admin/queries/{id}/respond(id=${query.id})}" th:object="${responseForm}" method="post">
+            <div class="form-group"><label for="status">Status</label>
+                <select id="status" th:field="*{status}">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}">Open</option>
+                </select>
+                <div class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div></div>
+            <div class="form-group"><label for="adminResponse">Response</label>
+                <textarea id="adminResponse" th:field="*{adminResponse}" data-max="2000"></textarea>
+                <div class="field-error" th:if="${#fields.hasErrors('adminResponse')}" th:errors="*{adminResponse}"></div></div>
+            <button class="btn" type="submit">Save</button>
+            <a class="btn btn-secondary" th:href="@{/admin/queries}">Back</a>
+        </form>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

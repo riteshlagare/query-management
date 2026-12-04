@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | Query Management'">Query Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar" th:fragment="nav">
+    <a class="brand" th:href="@{/dashboard}">Query Management</a>
+    <div>
+        <th:block sec:authorize="isAuthenticated()">
+            <th:block sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin/dashboard}">Admin Dashboard</a>
+                <a th:href="@{/admin/queries}">Resolve Queries</a>
+                <a th:href="@{/admin/users}">Users</a>
+            </th:block>
+            <th:block sec:authorize="!hasRole('ADMIN')">
+                <a th:href="@{/dashboard}">Dashboard</a>
+                <a th:href="@{/queries}">My Queries</a>
+                <a th:href="@{/queries/new}">New Query</a>
+            </th:block>
+            <a th:href="@{/profile}">Profile</a>
+            <form th:action="@{/logout}" method="post"><button type="submit" class="link-btn">Logout</button></form>
+        </th:block>
+        <th:block sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}">Register</a>
+        </th:block>
+    </div>
+</nav>
+</body>
+</html>
