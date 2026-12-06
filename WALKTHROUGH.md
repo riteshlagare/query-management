@@ -101,6 +101,25 @@ A disabled user (`enabled=false`) is rejected here automatically.
 14. **What would you improve next?** Pagination, email notifications, Flyway migrations, a REST API with JWT, Docker, Testcontainers with MySQL.
 15. **How did you test it?** Service tests against H2 (registration, duplicates, ownership, stats) and MockMvc tests for security (redirect when logged out, 403 for non-admin, real form login).
 
+## 10a. Search, filters and paging (the newest part)
+
+Open `QueryService.search(...)`.
+
+- A `Specification<UserQuery>` is a reusable "WHERE clause" built in code. We add one condition per filter only if the user supplied it (status, priority, category, owner, text), then combine them with AND. Not supplied means ignored. This is why one method covers the user page and the admin page: the user page passes `owner`, the admin page passes `null`.
+- Text search lowercases both sides and uses `LIKE '%text%'` on the subject and on the author's email.
+- `UserQueryRepository` extends `JpaSpecificationExecutor`, which gives `findAll(spec, pageable)`.
+- `Pageable` (`PageRequest.of(page, 10, Sort.by("createdAt").descending())`) adds LIMIT/OFFSET and sorting. The returned `Page` also knows the total count, so the template can show "Page 2 of 5".
+- Controllers read `?q=...&status=...&page=...` with `@RequestParam`. Empty values become `null`, so the filters are skipped.
+- Quick actions (Start, Resolve) are small POST forms to `/admin/queries/{id}/status`. They are POSTs, not links, because they change data (and are CSRF protected).
+
+Extra interview questions:
+
+16. **How did you implement search and filtering?** JPA Specifications: optional predicates combined with AND.
+17. **Why Specification instead of one repository method per combination?** 5 optional filters would need dozens of methods. A Specification stays one method.
+18. **How does pagination work in Spring Data?** `Pageable` in, `Page` out. It runs a data query with LIMIT/OFFSET and a count query.
+19. **Why are old rows safe after adding priority and category?** The columns are nullable and the getters return a default (Medium / General) for old rows. `ddl-auto=update` adds the columns without breaking existing data.
+20. **Why POST for "Resolve"?** GET must not change data. POST also carries the CSRF token.
+
 ## 10. Try it yourself (best way to learn)
 
 - Add a "priority" field (LOW/MEDIUM/HIGH) to a query: entity -> form -> service -> templates -> test.

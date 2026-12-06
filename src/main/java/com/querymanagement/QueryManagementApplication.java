@@ -8,5 +8,6 @@ public class QueryManagementApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(QueryManagementApplication.class, args);
+        System.err.println("SpringBoot MVC Running...!!");
     }
 }

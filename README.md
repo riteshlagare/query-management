@@ -6,9 +6,10 @@ A Spring Boot web app where users register, log in and raise support queries, an
 
 - Registration and login with BCrypt-hashed passwords (Spring Security form login)
 - Two roles: `ROLE_USER` and `ROLE_ADMIN`, enforced on every `/admin/**` page
-- Users raise queries, track their status (Open, In Progress, Resolved, Closed) and read admin responses
+- Users raise queries with a **category** (General, Technical, Account, Billing, Other) and a **priority** (Low, Medium, High), track their status (Open, In Progress, Resolved, Closed) and read admin responses
 - Users can only open their own queries (someone else's query returns 404)
-- Admin dashboard with counts, a filterable list of all queries, and a response form
+- Admin dashboard with counts and a "waiting for a response" list
+- Admin "Resolve Queries" page: **search** (subject or user email), **filters** (status, priority, category), **pagination**, and one-click Start / Resolve buttons
 - Admin user list with enable/disable (an admin cannot disable themselves)
 - Server-side validation with Bean Validation, CSRF protection on every form
 
@@ -50,5 +51,12 @@ com.querymanagement
 ├── dto           Form objects with validation rules
 └── exception     EmailAlreadyExistsException, ResourceNotFoundException
 ```
+
+## Design notes
+
+- Layered architecture: controller, service, repository, with form classes (DTOs) separate from entities.
+- Search and filtering use JPA `Specification`, so every filter is optional and they combine in one query. Results are paged with `Pageable`.
+- Passwords are hashed with BCrypt; admin credentials come from configuration, not source code.
+- Tests: service tests (registration, duplicates, ownership, search, paging, stats) and MockMvc security tests (redirects, 403 for non-admins, real form login).
 
 See `WALKTHROUGH.md` for a step-by-step explanation of how a request flows through the code.
