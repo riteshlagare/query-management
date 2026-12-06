@@ -13,6 +13,16 @@ A Spring Boot web app where users register, log in and raise support queries, an
 - Admin user list with enable/disable (an admin cannot disable themselves)
 - Server-side validation with Bean Validation, CSRF protection on every form
 
+## Screenshots
+
+| Login | User dashboard |
+|---|---|
+| ![Login](docs/login.png) | ![Dashboard](docs/dashboard.png) |
+
+| Raise a query | Admin: resolve queries |
+|---|---|
+| ![New query](docs/new-query.png) | ![Resolve queries](docs/admin-resolve-queries.png) |
+
 ## Tech stack
 
 Java 17, Spring Boot 3.2, Spring MVC, Spring Security 6, Spring Data JPA (Hibernate), MySQL, Thymeleaf, Maven. Tests use JUnit 5, MockMvc and an in-memory H2 database.
